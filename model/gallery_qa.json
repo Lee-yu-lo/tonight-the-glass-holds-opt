@@ -1,0 +1,89 @@
+{
+  "tool_version": "1.3.0",
+  "status": "WARN",
+  "source": {
+    "path": "gallery.glb",
+    "format": "glb",
+    "analyzed_format": "glb",
+    "size_bytes": 652108
+  },
+  "metrics": {
+    "triangles": 6576,
+    "vertices": 13152,
+    "positions": 13152,
+    "primitives": 308,
+    "materials": 15,
+    "bounds": {
+      "min": [
+        -11.109999999403954,
+        -0.11999999731779099,
+        -11.109999999403954
+      ],
+      "max": [
+        11.109999999403954,
+        3.520000036805868,
+        19.109999999403954
+      ],
+      "dimensions": [
+        22.219999998807907,
+        3.640000034123659,
+        30.219999998807907
+      ]
+    },
+    "attributes": {
+      "NORMAL": true,
+      "TEXCOORD_0": true
+    },
+    "texture_count": 0,
+    "textures": [],
+    "missing_textures": [],
+    "welded_vertices": 3792,
+    "non_manifold_edges": 56,
+    "boundary_edges": 0,
+    "over_shared_edges": 56,
+    "duplicate_triangles": 0,
+    "duplicate_triangle_groups": 0,
+    "zero_area_triangles": 0
+  },
+  "issues": [
+    {
+      "code": "NON_MANIFOLD_EDGES",
+      "severity": "WARN",
+      "message": "56 non-manifold edge(s): 0 boundary, 56 over-shared"
+    }
+  ],
+  "budgets": {
+    "triangles": {
+      "limit": 8000,
+      "actual": 6576,
+      "metric": "triangle count",
+      "status": "PASS",
+      "passed": true
+    },
+    "materials": {
+      "limit": 32,
+      "actual": 15,
+      "metric": "material count",
+      "status": "PASS",
+      "passed": true
+    },
+    "texture_size": {
+      "limit": null,
+      "max_width": 0,
+      "max_height": 0,
+      "textures_checked": 0,
+      "textures_not_checked": 0,
+      "status": "not_checked",
+      "passed": null
+    }
+  },
+  "production_contract": {
+    "status": "not_checked",
+    "reason": "No --asset-spec was provided"
+  },
+  "settings": {
+    "weld_tolerance": 1e-05,
+    "asset_spec": null,
+    "ground_tolerance_m": "not_checked"
+  }
+}
