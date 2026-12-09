@@ -1,0 +1,54 @@
+{
+  "spec_version": "1.1",
+  "asset_id": "glass-gallery-3d-20261210",
+  "name": "德农馆夜间展厅 · 可自由行走真3D版",
+  "asset_class": "modular_environment",
+  "presentation": "webgl_first_person",
+  "front_axis": "+Z",
+  "production": "inline_threejs_webgl",
+  "engine": "Three.js r128 UMD min (inline)",
+  "intent": "把原2.5D分层环视补齐为可第一人称自由行走的真3D展厅，保留全部叙事与状态机",
+  "reference": "页面内装置说明 + 前情提要七个空间 + 展厅平面SVG",
+  "rooms": ["hall", "cctv", "restore", "office", "corridor", "center", "exit"],
+  "dimensions_m": {
+    "room_w": 6, "room_d": 6, "ceiling_h": 3.4,
+    "door_w": 1.6, "door_h": 2.4, "eye_h": 1.62,
+    "walk_speed_mps": 2.2
+  },
+  "geometry_budget": {
+    "triangles_target": 1200,
+    "triangles_max": 5000,
+    "materials_max": 24,
+    "textures": ["mona (reuse inline ASET.mona)", "procedural canvas noise"]
+  },
+  "hotspots": 14,
+  "lighting": {
+    "base": "ambient low + spot per room",
+    "warm": "2700K #ffd0a0",
+    "cold": "5600K #a8c8e8",
+    "silent": "lights out",
+    "stage_link": "S0-S5 via --stage-* six-dim table"
+  },
+  "performance": {
+    "dpr_cap": 1.75,
+    "antialias": true,
+    "shadow": false,
+    "degrade": "L5 disables WebGL roam; L4 caps DPR 1.0 & disables antialias on next init",
+    "reduced_motion": "no auto-orbit; manual walk only; parallax total gate reused"
+  },
+  "external_requests": 0,
+  "licenses": [
+    {"item": "Three.js r128", "license": "MIT", "author": "Three.js Authors", "note": "LICENSE header retained inline; commercial use permitted with notice"}
+  ],
+  "preserve_original": true,
+  "acceptance": {
+    "G0_spec": "this file",
+    "G1_reference": "7 rooms + 14 props per brief",
+    "G2_file": "single HTML, three.js inline, non-zero",
+    "G3_style": "night gallery, dark gold, Salle des Etats structure",
+    "G4_geometry": "triangle count via renderer.info",
+    "G5_material": "mona texture from inline base64, no white/pink",
+    "G6_function": "walk/collide/raycast/hotspot/stage light verified in browser",
+    "G7_delivery": "github pages URL + wechat UA 200"
+  }
+}
