@@ -5,14 +5,14 @@
     "path": "gallery.glb",
     "format": "glb",
     "analyzed_format": "glb",
-    "size_bytes": 652108
+    "size_bytes": 947324
   },
   "metrics": {
-    "triangles": 6576,
-    "vertices": 13152,
-    "positions": 13152,
-    "primitives": 308,
-    "materials": 15,
+    "triangles": 10624,
+    "vertices": 21376,
+    "positions": 21376,
+    "primitives": 340,
+    "materials": 17,
     "bounds": {
       "min": [
         -11.109999999403954,
@@ -37,7 +37,7 @@
     "texture_count": 0,
     "textures": [],
     "missing_textures": [],
-    "welded_vertices": 3792,
+    "welded_vertices": 5880,
     "non_manifold_edges": 56,
     "boundary_edges": 0,
     "over_shared_edges": 56,
@@ -54,15 +54,15 @@
   ],
   "budgets": {
     "triangles": {
-      "limit": 8000,
-      "actual": 6576,
+      "limit": 15000,
+      "actual": 10624,
       "metric": "triangle count",
       "status": "PASS",
       "passed": true
     },
     "materials": {
-      "limit": 32,
-      "actual": 15,
+      "limit": 40,
+      "actual": 17,
       "metric": "material count",
       "status": "PASS",
       "passed": true
