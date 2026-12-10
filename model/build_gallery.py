@@ -7,7 +7,7 @@ Blender 用 Y=-Z（因为 glTF 导出会把 Blender Y 翻成 -Z）→ 这里直�
 为了对齐，建模时把房间中心 (x, z) 写成 Blender (x, -z)。
 """
 import bpy, math, sys, os
-from mathutils import Vector
+from mathutils import Vector, Matrix
 
 W, D, H = 6.0, 6.0, 3.4
 DOOR_W, DOOR_H = 1.8, 2.45
@@ -76,6 +76,8 @@ def mats():
     M['lamp']  = mat('lamp_glow', (1.0,0.82,0.55), .3, 0, emit=(1.0,0.75,0.4))
     M['mona']  = mat('mona_canvas', (0.35,0.26,0.16), .9, 0)
     M['door']  = mat('door', (0.09,0.10,0.115), .7, .15)
+    M['figure']= mat('figure_cloth', (0.115,0.118,0.135), .92, 0)
+    M['skin']  = mat('figure_skin', (0.56,0.46,0.39), .78, 0)
 
 def cube(name, loc, scale, material, bevel=0.0):
     bpy.ops.mesh.primitive_cube_add(location=loc)
@@ -267,6 +269,46 @@ def add_corridor(cx, cz):
     # 摄像头（盲区暗示）
     cube('camera', (bpos(cx+2.35, cz-2.6)[0], bpos(cx+2.35, cz-2.6)[1], 2.75), (0.2,0.3,0.14), M['metal'])
 
+# ---------- 角色人形（空间叙事：走近才开口） ----------
+def add_figure(key, cx, cz, yaw=0.0):
+    """低多边形人形：腿/躯干/肩/双臂/颈/头，站在房间里。"""
+    bx, by = bpos(cx, cz)
+    body = M['figure']
+    parts = []
+    for dx in (-0.11, 0.11):
+        parts.append(cube('fig_leg', (bx+dx, by, 0.42), (0.13, 0.15, 0.84), body, bevel=.02))
+    parts.append(cube('fig_torso', (bx, by, 1.16), (0.42, 0.24, 0.62), body, bevel=.04))
+    parts.append(cube('fig_shoulder', (bx, by, 1.42), (0.50, 0.26, 0.12), body, bevel=.03))
+    for dx in (-0.25, 0.25):
+        parts.append(cube('fig_arm', (bx+dx, by, 1.12), (0.11, 0.13, 0.60), body, bevel=.02))
+    parts.append(cube('fig_neck', (bx, by, 1.50), (0.10, 0.10, 0.08), body))
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=12, radius=0.13, location=(bx, by, 1.64))
+    head = bpy.context.object; head.name='fig_head'
+    head.data.materials.append(M['skin'])
+    allp = parts + [head]
+    for o in allp:
+        o.name = f'figure_{key}_{o.name}'
+        o.rotation_euler = (0, 0, yaw)
+    # 空父物件，便于 JS 整体定位/高亮
+    empty = bpy.data.objects.new(f'figure_{key}', None)
+    bpy.context.collection.objects.link(empty)
+    empty.location = (bx, by, 0)
+    empty.rotation_euler = (0, 0, yaw)
+    # 挂父级时必须保持世界变换不变。直接赋 o.parent 不会自动计算父级逆矩阵，
+    # 部件会把自己已有的世界坐标再叠加一次（位置加两遍、朝向转两遍），
+    # 结果四个人形都飘到展厅之外。显式写入父级逆矩阵后，子节点导出为相对父级的偏移。
+    empty_mw = Matrix.Translation((bx, by, 0)) @ Matrix.Rotation(yaw, 4, 'Z')
+    for o in allp:
+        o.parent = empty
+        o.matrix_parent_inverse = empty_mw.inverted()
+    return empty
+
+def add_figures():
+    add_figure('ilya',   1.7,  -1.15, math.radians(18))
+    add_figure('marcus', -9.2, -1.50, math.radians(-12))
+    add_figure('ada',     8.9,  0.20, math.radians(-150))
+    add_figure('henry',   0.6, -9.40, math.radians(170))
+
 def export_glb(path):
     # 只导出 mesh，不导出相机/灯光（光照在 JS 端做，随阶段联动）
     bpy.ops.export_scene.gltf(
@@ -293,6 +335,7 @@ def main():
     add_center(*ROOMS['center'])
     add_exit(*ROOMS['exit'])
     add_corridor(*ROOMS['corridor'])
+    add_figures()
     export_glb(out)
     # 统计
     tris = sum(len(o.data.polygons)*2 for o in bpy.context.scene.objects if o.type=='MESH')
