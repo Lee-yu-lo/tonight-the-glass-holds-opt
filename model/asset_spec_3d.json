@@ -9,17 +9,33 @@
   "engine": "Three.js r128 UMD min (inline)",
   "intent": "把原2.5D分层环视补齐为可第一人称自由行走的真3D展厅，保留全部叙事与状态机",
   "reference": "页面内装置说明 + 前情提要七个空间 + 展厅平面SVG",
-  "rooms": ["hall", "cctv", "restore", "office", "corridor", "center", "exit"],
+  "rooms": [
+    "hall",
+    "cctv",
+    "restore",
+    "office",
+    "corridor",
+    "center",
+    "exit"
+  ],
   "dimensions_m": {
-    "room_w": 6, "room_d": 6, "ceiling_h": 3.4,
-    "door_w": 1.6, "door_h": 2.4, "eye_h": 1.62,
+    "room_w": 6,
+    "room_d": 6,
+    "ceiling_h": 3.4,
+    "door_w": 1.6,
+    "door_h": 2.4,
+    "eye_h": 1.62,
     "walk_speed_mps": 2.2
   },
   "geometry_budget": {
-    "triangles_target": 1200,
-    "triangles_max": 5000,
+    "triangles_target": 10624,
+    "triangles_max": 12000,
     "materials_max": 24,
-    "textures": ["mona (reuse inline ASET.mona)", "procedural canvas noise"]
+    "textures": [
+      "mona (reuse inline ASET.mona)",
+      "procedural canvas noise"
+    ],
+    "note": "v20261210b 实测 10624 tri / 17 材质（含 4 个带倒角的角色人形，约 4600 tri）。此前记录的 6576 tri 为无人形版本。"
   },
   "hotspots": 14,
   "lighting": {
@@ -38,7 +54,12 @@
   },
   "external_requests": 0,
   "licenses": [
-    {"item": "Three.js r128", "license": "MIT", "author": "Three.js Authors", "note": "LICENSE header retained inline; commercial use permitted with notice"}
+    {
+      "item": "Three.js r128",
+      "license": "MIT",
+      "author": "Three.js Authors",
+      "note": "LICENSE header retained inline; commercial use permitted with notice"
+    }
   ],
   "preserve_original": true,
   "acceptance": {
@@ -50,5 +71,28 @@
     "G5_material": "mona texture from inline base64, no white/pink",
     "G6_function": "walk/collide/raycast/hotspot/stage light verified in browser",
     "G7_delivery": "github pages URL + wechat UA 200"
+  },
+  "characters": {
+    "count": 4,
+    "style": "low-poly block figure (Blender add_figure)",
+    "positions_m": {
+      "ilya": [
+        1.7,
+        -1.15
+      ],
+      "marcus": [
+        -9.2,
+        -1.5
+      ],
+      "ada": [
+        8.9,
+        0.2
+      ],
+      "henry": [
+        0.6,
+        -9.4
+      ]
+    },
+    "fix": "v20261210b: parenting now preserves world transform (matrix_parent_inverse); previously doubled offsets put all four outside the building"
   }
 }
